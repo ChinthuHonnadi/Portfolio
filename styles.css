@@ -25,7 +25,6 @@ body {
   color: var(--text);
   font-family: "Satoshi", Arial, sans-serif;
   overflow-x: hidden;
-  cursor: none;
 }
 
 body.menu-open {
@@ -50,7 +49,7 @@ img {
 button {
   background: transparent;
   border: 0;
-  cursor: none;
+  cursor: pointer;
 }
 
 ::selection {
@@ -69,6 +68,7 @@ button {
 
 .cursor-dot,
 .cursor-ring {
+  display: none;
   position: fixed;
   top: 0;
   left: 0;
@@ -96,6 +96,19 @@ button {
   height: 64px;
   border-color: rgba(183, 171, 152, 0.46);
   background: rgba(183, 171, 152, 0.06);
+}
+
+@media (pointer: fine) {
+  body,
+  button,
+  a {
+    cursor: none;
+  }
+
+  .cursor-dot,
+  .cursor-ring {
+    display: block;
+  }
 }
 
 .shell {
@@ -810,10 +823,16 @@ button {
 }
 
 @media (max-width: 1020px) {
+  .section {
+    padding: 112px 0;
+  }
+
   .hero {
     min-height: auto;
     grid-template-columns: 1fr;
+    gap: 48px;
     padding-top: 132px;
+    padding-bottom: 88px;
   }
 
   .hero-badge {
@@ -840,6 +859,88 @@ button {
 
   .service-row:hover {
     transform: translateX(0);
+  }
+}
+
+@media (max-width: 860px) {
+  .menu-toggle {
+    display: flex;
+    position: relative;
+    z-index: 1002;
+  }
+
+  .nav-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+    padding: 88px 24px 34px;
+    background: var(--bg);
+    transform: translateX(100%);
+    transition: transform 0.72s var(--ease);
+  }
+
+  .menu-open .nav-panel {
+    transform: translateX(0);
+  }
+
+  .nav-panel .nav-link,
+  .nav-panel .talk-btn {
+    opacity: 0;
+    transform: translateX(28px);
+    transition: opacity 0.65s var(--ease), transform 0.65s var(--ease), background 0.45s var(--ease), color 0.45s var(--ease);
+  }
+
+  .menu-open .nav-panel .nav-link,
+  .menu-open .nav-panel .talk-btn {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .menu-open .nav-panel a:nth-child(1) {
+    transition-delay: 0.08s;
+  }
+
+  .menu-open .nav-panel a:nth-child(2) {
+    transition-delay: 0.16s;
+  }
+
+  .menu-open .nav-panel a:nth-child(3) {
+    transition-delay: 0.24s;
+  }
+
+  .menu-open .nav-panel a:nth-child(4) {
+    transition-delay: 0.32s;
+  }
+
+  .menu-open .nav-panel a:nth-child(5) {
+    transition-delay: 0.4s;
+  }
+
+  .menu-open .nav-panel a:nth-child(6) {
+    transition-delay: 0.48s;
+  }
+
+  .nav-link {
+    font-family: "Clash Grotesk", Arial, sans-serif;
+    font-size: clamp(42px, 15vw, 76px);
+    line-height: 0.95;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .skill-groups,
+  .work-grid,
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-step:not(:last-child)::after {
+    display: none;
   }
 }
 
@@ -993,6 +1094,77 @@ button {
   .footer-bottom {
     flex-wrap: wrap;
     padding: 22px 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .shell {
+    width: min(100% - 28px, 1400px);
+  }
+
+  .hero {
+    padding-top: 102px;
+    padding-bottom: 72px;
+  }
+
+  .hero-title {
+    font-size: clamp(52px, 18vw, 78px);
+    line-height: 0.9;
+  }
+
+  .hero-lede {
+    max-width: 32ch;
+  }
+
+  .hero-meta {
+    gap: 10px;
+  }
+
+  .hero-meta span {
+    min-height: 32px;
+    padding: 0 12px;
+    font-size: 10px;
+  }
+
+  .badge-wrap {
+    width: 150px;
+    height: 150px;
+  }
+
+  .badge-action {
+    width: 56px;
+    height: 56px;
+  }
+
+  .section-title {
+    font-size: clamp(36px, 12vw, 54px);
+    line-height: 1;
+  }
+
+  .work-info {
+    gap: 12px;
+  }
+
+  .footer-grid {
+    gap: 32px;
+  }
+}
+
+@media (max-width: 360px) {
+  .shell {
+    width: min(100% - 24px, 1400px);
+  }
+
+  .hero-title {
+    font-size: clamp(46px, 17vw, 62px);
+  }
+
+  .hero-meta span {
+    letter-spacing: 0.1em;
+  }
+
+  .nav-link {
+    font-size: clamp(36px, 14vw, 58px);
   }
 }
 
